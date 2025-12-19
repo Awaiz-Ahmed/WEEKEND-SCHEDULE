@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academic Schedule</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: linear-gradient(135deg, #050508, #1a0033, #0a0a14);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      color: #e9d5ff;
+    }
+
+    header {
+      background: linear-gradient(135deg, #000000, #2b0057);
+      color: #ffffff;
+      padding: 24px 15px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(88, 28, 135, 0.8);
+      border-bottom: 1px solid rgba(168, 85, 247, 0.5);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(22px, 4vw, 34px);
+      letter-spacing: 1px;
+      color: #f5d0fe;
+    }
+
+    header p {
+      margin-top: 8px;
+      font-size: clamp(13px, 2.5vw, 16px);
+      opacity: 0.9;
+      color: #e9d5ff;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: linear-gradient(145deg, rgba(20,0,40,0.9), rgba(5,5,15,0.95));
+      padding: 24px;
+      border-radius: 18px;
+      box-shadow: 0 25px 60px rgba(88, 28, 135, 0.9);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      backdrop-filter: blur(6px);
+    }
+
+    h2 {
+      text-align: center;
+      color: #f5d0fe;
+      margin-bottom: 24px;
+      font-size: clamp(20px, 4vw, 26px);
+    }
+
+    /* Table wrapper */
+    .table-wrapper {
+      overflow-x: auto;
+      width: 100%;
+    }
+
+    table {
+      width: 100%;
+      min-width: 650px;
+      border-collapse: collapse;
+      border-radius: 14px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #0a0014, #040008);
+    }
+
+    table th, table td {
+      padding: 14px;
+      text-align: center;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    table th {
+      background: linear-gradient(135deg, #7c3aed, #9333ea);
+      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    table tr {
+      transition: background 0.3s ease;
+    }
+
+    table tr:nth-child(even) {
+      background: rgba(88, 28, 135, 0.08);
+    }
+
+    table tr:hover {
+      background: rgba(168, 85, 247, 0.18);
+    }
+
+    .highlight {
+      font-weight: 600;
+      color: #f5d0fe;
+    }
+
+    /* Drag Indicator */
+    .scroll-indicator {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 13px;
+      color: #e9d5ff;
+      display: none;
+    }
+
+    .scroll-indicator span {
+      display: inline-block;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.25), rgba(147, 51, 234, 0.25));
+      padding: 8px 18px;
+      border-radius: 30px;
+      border: 1px dashed rgba(216, 180, 254, 0.8);
+      animation: dragHint 1.5s infinite ease-in-out;
+      box-shadow: 0 0 15px rgba(168, 85, 247, 0.6);
+    }
+
+    @keyframes dragHint {
+      0% { transform: translateX(0); }
+      50% { transform: translateX(12px); }
+      100% { transform: translateX(0); }
+    }
+
+    /* Show indicator on mobile */
+    @media (max-width: 768px) {
+      .scroll-indicator {
+        display: block;
+      }
+    }
+
+    .note {
+      margin-top: 24px;
+      padding: 18px;
+      background: linear-gradient(135deg, rgba(88, 28, 135, 0.25), rgba(30, 0, 60, 0.6));
+      border-left: 5px solid #a855f7;
+      border-radius: 10px;
+      color: #f5d0fe;
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      margin: 30px 10px;
+      color: #e9d5ff;
+      font-size: 13px;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Academic Schedule</h1>
+    <p>Important Assignments, Projects & Quizzes</p>
+  </header>
+
+  <div class="container">
+    <h2>Upcoming Deadlines & Tests</h2>
+
+    <div class="table-wrapper">
+      <table>
+        <tr>
+          <th>Subject / Task</th>
+          <th>Date</th>
+          <th>Day</th>
+          <th>Details</th>
+        </tr>
+        <tr>
+          <td class="highlight">Probability & Statistics Assignment</td>
+          <td>26 Dec</td>
+          <td>Friday</td>
+          <td>Assignment Submission</td>
+        </tr>
+        <tr>
+          <td class="highlight">Data Structures Project</td>
+          <td>29 Dec</td>
+          <td>Monday</td>
+          <td>Project Submission</td>
+        </tr>
+        <tr>
+          <td class="highlight">Computer Networks</td>
+          <td>1 Jan</td>
+          <td>Monday</td>
+          <td>Project Submission</td>
+        </tr>
+        <tr>
+          <td class="highlight">Theory of Automata Quiz</td>
+          <td>23 Dec</td>
+          <td>Tuesday</td>
+          <td>Online Quiz</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Drag Indicator -->
+    <div class="scroll-indicator">
+      <span>⬅️ Swipe to explore ➡️</span>
+    </div>
+
+    <div class="note">
+      <strong>Note:</strong> Probability & Statistics quiz details will be shared soon. Please stay updated.
+    </div>
+  </div>
+
+  <footer>
+    Regards | CR AWAIZ AHMED • GR ZAKIA HAMEED
+  </footer>
+
+</body>
+</html>
